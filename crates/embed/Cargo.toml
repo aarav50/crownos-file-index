@@ -1,0 +1,17 @@
+[package]
+name = "file-embed"
+description = "Turns text into vectors of meaning with a small BERT model, on the CPU"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+candle-core.workspace = true
+candle-nn.workspace = true
+candle-transformers.workspace = true
+tokenizers.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

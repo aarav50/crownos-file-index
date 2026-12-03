@@ -1,0 +1,22 @@
+# Keeps the full-text index of the home folder current for the CrownOS launcher.
+[Unit]
+Description=CrownOS file index of the home folder
+ConditionPathExists=!/run/archiso
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/crownos-file-indexd
+Restart=on-failure
+RestartSec=10
+Nice=19
+# The model of meaning reads on one core: more threads are not faster on Apple CPUs, only warmer.
+Environment=RAYON_NUM_THREADS=1
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle
+# The efficiency cores of Apple M-series chips (1-6 on the M5): reading files by meaning is heavy
+# matrix work, and on the performance cores it takes cache and memory bandwidth from the
+# compositor and the apps, which makes animations stutter. Spotlight's indexer does the same.
+CPUAffinity=1-6
+
+[Install]
+WantedBy=default.target

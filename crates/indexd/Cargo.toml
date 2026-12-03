@@ -1,0 +1,23 @@
+[package]
+name = "crownos-file-indexd"
+description = "Keeps the CrownOS file index of the home folder current"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "crownos-file-indexd"
+path = "src/main.rs"
+
+[dependencies]
+file-index.workspace = true
+file-embed.workspace = true
+crownos-ipc.workspace = true
+crownos-config.workspace = true
+notify.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger.workspace = true
+
+[lints]
+workspace = true

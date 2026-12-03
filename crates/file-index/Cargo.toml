@@ -1,0 +1,16 @@
+[package]
+name = "file-index"
+description = "The full-text index of the files in a home folder: names and text contents, in SQLite FTS5"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rusqlite.workspace = true
+walkdir.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+crownos-ipc.workspace = true
+
+[lints]
+workspace = true
